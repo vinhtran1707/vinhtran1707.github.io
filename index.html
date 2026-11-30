@@ -178,6 +178,92 @@ html{scroll-behavior:smooth}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--sea)}
 @media(max-width:760px){.herogrid{grid-template-columns:1fr}.photo{order:-1;width:132px}}
 @media(prefers-reduced-motion:reduce){.photo{animation:none}}
+.card[data-p]{cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.open{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:9px 16px;background:var(--route);color:#fff;cursor:pointer}
+.open:hover{filter:brightness(1.08)}
+body.pm-open{overflow:hidden}
+.pm{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:100%;max-height:92vh;color:var(--ink)}
+.pm::backdrop{background:rgba(5,15,20,.62);backdrop-filter:blur(4px)}
+.pm[open]{animation:pmIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pmIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.pm-in{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.pm-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;z-index:2}
+.pm-x:hover{color:var(--route);border-color:var(--route)}
+.pm-head{padding:18px 64px 8px 24px;display:grid;gap:6px}
+.pm-head .big{font-size:24px}.pm-head .big small{display:inline;margin-left:8px;font-size:13px}
+.pm-head h3{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15}
+.pm-head .tags{margin:0}
+.pm-link{font-weight:700;color:var(--route);text-decoration:none;justify-self:start}
+.pm-link:hover{text-decoration:underline}
+.pm-tabs{display:flex;gap:6px;padding:4px 24px 0;border-bottom:1px solid var(--line)}
+.pm-tabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--soft);cursor:pointer;white-space:nowrap}
+.pm-tabs button[aria-selected=true]{color:var(--route);border-bottom-color:var(--route)}
+.pm-body{padding:20px 24px 26px;overflow:auto}
+.pm-lead{margin:0 0 14px;max-width:75ch}
+.pm-note,.tip{font-size:14px;color:var(--soft);margin:8px 0 0}
+.tip{min-height:1.5em}
+.pm-h{margin:26px 0 8px;font-size:17px;font-weight:800}
+.pm-how{margin:0;padding-left:20px;max-width:80ch}.pm-how li{margin:8px 0}
+.pm code{font-size:.9em;background:color-mix(in srgb,var(--route) 9%,transparent);padding:1px 5px;border-radius:4px}
+.shot{margin:0}.shot img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.shot figcaption{margin-top:8px;font-weight:600}
+.thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 auto;width:118px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;opacity:.65}
+.thumbs button.on{border-color:var(--route);opacity:1}
+.thumbs img{display:block;width:100%;height:70px;object-fit:cover}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pre button{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--land);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer}
+.pre button:hover{border-color:var(--route)}
+.pre button[aria-pressed=true]{background:var(--route);border-color:var(--route);color:#fff}
+.pre.lg button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--ink)}
+.pre.lg button[aria-pressed=false]{opacity:.5}
+.pre.lg button[aria-pressed=false] i{background:var(--line)!important}
+.pre button i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.fw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+.fw-in{display:grid;gap:12px}
+.fw-in label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fw-in label span{display:flex;justify-content:space-between}
+.fw-in label b{color:var(--route)}
+.fw-in input[type=range]{width:100%;accent-color:var(--route)}
+.fw-in .chk{display:flex;align-items:center;gap:8px}
+.fw-out{background:var(--land);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start}
+.fw-score{display:flex;align-items:baseline;gap:12px}
+.fw-score b{font-size:64px;font-weight:800;line-height:1}
+.fw-score span{font-weight:800;letter-spacing:.06em}
+.fw-meter{height:12px;border-radius:99px;background:var(--line);margin:10px 0 16px;overflow:hidden}
+.fw-meter i{display:block;height:100%;border-radius:99px;transition:width .35s ease,background .35s ease}
+.fw-row{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.fw-row div{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fw-row i{display:block;height:100%;background:var(--route);transition:width .35s ease}
+.fw-row b{text-align:right}
+.chartbox{overflow-x:auto}
+.ch{width:100%;min-width:560px;height:auto;display:block}
+.ch .gl{stroke:var(--line)}.ch .gl5{stroke:var(--soft);stroke-dasharray:3 4}
+.ch .ax{font-size:12px;fill:var(--soft);stroke:none}
+.ch .bv{font-size:12px;font-weight:700;fill:var(--ink);stroke:none}
+.ch .hov{stroke:var(--ink);stroke-opacity:.4}
+.ch .bar{fill:color-mix(in srgb,var(--route) 78%,transparent)}
+.ch .base{stroke:var(--ink);stroke-width:2.5}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.tbl th{text-align:left;color:var(--soft);font-weight:700;border-bottom:2px solid var(--line);padding:6px 8px}
+.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.rc{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;color:var(--soft)}
+.dagwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--land);padding:8px}
+.dag{display:block;min-width:900px;width:100%;height:auto}
+.dag text{stroke:none}
+.dag .lay{font-size:13px;font-weight:800;fill:var(--soft)}
+.dag .ed{fill:none;stroke:var(--soft);stroke-opacity:.35;stroke-width:1.3;transition:stroke-opacity .2s}
+.dag .nd{cursor:pointer}
+.dag .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:opacity .2s}
+.dag .nd text{font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace}
+.dag .l-seed rect{stroke:var(--brown)}.dag .l-marts rect{stroke:var(--route);stroke-width:2}.dag .l-snapshot rect{stroke:var(--route);stroke-dasharray:4 3}
+.dag.foc .nd:not(.lit){opacity:.25}.dag.foc .ed{stroke-opacity:.08}.dag.foc .ed.lit{stroke:var(--route);stroke-opacity:.95;stroke-width:2}
+.dag .nd.lit rect{fill:color-mix(in srgb,var(--route) 12%,var(--panel))}
+@media(max-width:640px){.pm{max-width:100vw;max-height:100vh;margin:0;height:100%}.pm-in{max-height:100vh;height:100%;border-radius:0}.pm-head{padding:18px 60px 8px 16px}.pm-tabs{padding:0 16px;overflow-x:auto}.pm-body{padding:16px}}
+@media(prefers-reduced-motion:reduce){.pm[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -254,6 +340,8 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
+
+<dialog id="pm" class="pm" aria-labelledby="pmTitle"><div class="pm-in"><button class="pm-x" aria-label="Close">✕</button><div class="pm-head"></div><div class="pm-tabs" role="tablist"></div><div class="pm-body"></div></div></dialog>
 
 <a href="#now" class="jumpnow" id="jumpNow" aria-label="Jump to today">Jump to today <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m0 0-6-6m6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
@@ -356,11 +444,11 @@ const stops=[
    {t:'Certifications',d:'Microsoft PL-300, Databricks Data Analyst Associate, Claude Certified Architect'}]}]}
 ];
 const projects=[
- {w:1,t:'FloodWatch NOLA',big:'23 tests',bs:'run in CI on every push',d:'A flood risk assistant for New Orleans on Amazon Bedrock. The model calls tools for live NOAA, USGS, and pump data, with guardrails, PII redaction, CloudWatch monitoring, and a golden-set evaluation harness.',tags:['Python','Amazon Bedrock','CloudWatch','Streamlit'],u:GH+'FloodWatch-NOLA-with-Live-Dashboard'},
- {t:'Lead prioritization model',big:'0.61 vs 0.55',bs:'AUC against a never-retrained model, 19-month backtest',d:'A PySpark bronze, silver, and gold pipeline with 9 data quality gates feeding a monthly retrained model that beat the business rule every month, with SHAP reason codes for each lead.',tags:['PySpark','Delta Lake','LightGBM','SHAP'],u:GH+'fabric-lead-prioritization'},
- {t:'Fuel pricing data model',big:'68 tests',bs:'data quality checks in GitHub Actions',d:'A dbt star schema rebuilt from my Maui Oil pricing work, with staging, intermediate, and mart layers, SCD Type 2 customer history, and point-in-time joins.',tags:['dbt','Snowflake','SQL','CI'],u:GH+'fuel-pricing-dbt'},
- {t:'Australian wildfire risk',big:'88.9% recall',bs:'on an 818:1 class imbalance',d:'Joined 288,876 satellite detections with weather and population data and engineered 54 features for XGBoost models, reaching R² = 0.92.',tags:['R','Python','XGBoost','Geospatial'],u:GH+'-Australian-Bushfire-Risk-Prediction-Using-Machine-Learning'},
- {t:'People analytics for client firms',big:'450+ records',bs:'plus interview analysis',d:'Combined employee records, hypothesis tests, and NVivo content analysis of interviews to find the drivers of attrition and recommend changes.',tags:['SQL','Power BI','NVivo'],u:'https://drive.google.com/drive/folders/15BMRV73KuML9inLtLD1N4PRAyOae-al0?usp=drive_link',l:'View the deck'}
+ {w:1,demo:'flood',shots:[['assets/projects/fw_home.jpg','Home dashboard with the composite risk score and its four components'],['assets/projects/fw_infra.jpg','SWBNO pump station status, capacity, and turbines'],['assets/projects/fw_live.jpg','Live resilience dashboard for a chosen address'],['assets/projects/fw_sim.jpg','Storm simulator with historical scenarios'],['assets/projects/fw_chat.jpg','FloodBot, the AI flood navigator, with suggested questions']],shotNote:'Screenshots from a local run with no API keys, so the weather feed shows as unavailable and FloodBot is in demo mode.',how:['A Streamlit app with six pages: risk map, pump infrastructure, FloodBot chat, a personal resilience report, a live dashboard, and a storm simulator','A composite risk score that weighs pump infrastructure 40%, weather 30%, NWS flood alerts 20%, and river level 10%, built to factor in live drainage pump status','FloodBot runs on the Amazon Bedrock Converse API with five tools (risk score, NWS alerts, pump status, forecast, USGS water levels), and each result carries its source and timestamp','Safety controls: Bedrock Guardrails, PII redaction before text leaves the app, a 911 notice on emergencies, and an insurance disclaimer','CloudWatch metrics and alarms, a golden set of 10 evaluation questions, and 23 unit tests in GitHub Actions','Built for the Tulane Freeman AI Innovation Challenge with BoodleBox (2026)'],t:'FloodWatch NOLA',big:'23 tests',bs:'run in CI on every push',d:'A flood risk assistant for New Orleans on Amazon Bedrock. The model calls tools for live NOAA, USGS, and pump data, with guardrails, PII redaction, CloudWatch monitoring, and a golden-set evaluation harness.',tags:['Python','Amazon Bedrock','CloudWatch','Streamlit'],u:GH+'FloodWatch-NOLA-with-Live-Dashboard'},
+ {demo:'lead',shots:[['assets/projects/lead_backtest_auc.png','Out-of-time AUC by month for each model, from docs/backtest_auc.png']],how:['Uses the public UCI Bank Marketing dataset: 41,188 outbound sales calls','PySpark notebooks build bronze, silver, and gold Delta tables, with 9 data quality gates between layers','A rolling monthly backtest over 19 months: each month is scored by a model trained only on earlier months','Retrained logistic regression and LightGBM are compared against the sellers\' current rule and a model that was never retrained','Each lead gets SHAP reason codes in plain language, so sellers see why it ranks high','Unit tests in CI and a model card documenting data, metrics, and limits'],t:'Lead prioritization model',big:'0.61 vs 0.55',bs:'AUC against a never-retrained model, 19-month backtest',d:'A PySpark bronze, silver, and gold pipeline with 9 data quality gates feeding a monthly retrained model that beat the business rule every month, with SHAP reason codes for each lead.',tags:['PySpark','Delta Lake','LightGBM','SHAP'],u:GH+'fabric-lead-prioritization'},
+ {demo:'dbt',how:['Rebuilds my Maui Oil pricing model as a public dbt project, with synthetic ERP data so no company information is included','The generator plants real ERP problems: duplicate invoice lines, messy account names, missing weekend rack prices, and off-contract billing','Staging, intermediate, and mart layers form a star schema: one sales margin fact, five dimensions, and a monthly island margin report','A dbt snapshot keeps Type 2 customer tier history, and point-in-time joins price each sale at the tier in effect that day','68 data tests run with dbt build in GitHub Actions on every push','Runs locally on DuckDB with no setup, and on Snowflake with one target switch'],t:'Fuel pricing data model',big:'68 tests',bs:'data quality checks in GitHub Actions',d:'A dbt star schema rebuilt from my Maui Oil pricing work, with staging, intermediate, and mart layers, SCD Type 2 customer history, and point-in-time joins.',tags:['dbt','Snowflake','SQL','CI'],u:GH+'fuel-pricing-dbt'},
+ {shots:[['assets/projects/wf_fire_hex_density.jpg','Fire detection density across Australia'],['assets/projects/wf_fire_progression.jpg','Daily fire counts and intensity over the season'],['assets/projects/wf_xgb_actual_vs_predicted.jpg','XGBoost fire intensity predictions against actuals'],['assets/projects/wf_xgb_confusion_matrix.jpg','Confusion matrix for the high-risk classifier'],['assets/projects/wf_xgb_feature_importance_classification.jpg','Top features for high-risk classification']],how:['288,876 NASA FIRMS satellite fire detections over 5 months, joined with BOM weather and WorldPop population data','54 engineered features built in R, covering weather, timing, location, and nearby population','XGBoost classification flags high-risk fires near people, and XGBoost regression predicts fire intensity','88.9% recall on an 818:1 class imbalance, and R² = 0.92 on intensity','Written in R and Python, with tests for data cleaning and predictions'],t:'Australian wildfire risk',big:'88.9% recall',bs:'on an 818:1 class imbalance',d:'Joined 288,876 satellite detections with weather and population data and engineered 54 features for XGBoost models, reaching R² = 0.92.',tags:['R','Python','XGBoost','Geospatial'],u:GH+'-Australian-Bushfire-Risk-Prediction-Using-Machine-Learning'},
+ {how:['Combined 450+ employee records with interviews for client firms','Ran hypothesis tests on the records to find what separated people who stayed from people who left','Coded the interviews in NVivo to explain the numbers in employees\' own words','Presented the drivers of attrition and recommended changes, with SQL and Power BI behind the analysis'],t:'People analytics for client firms',big:'450+ records',bs:'plus interview analysis',d:'Combined employee records, hypothesis tests, and NVivo content analysis of interviews to find the drivers of attrition and recommend changes.',tags:['SQL','Power BI','NVivo'],u:'https://drive.google.com/drive/folders/15BMRV73KuML9inLtLD1N4PRAyOae-al0?usp=drive_link',l:'View the deck'}
 ];
 
 const kinds=['All','Work','Projects','Study','Teaching','Life'];
@@ -431,7 +519,114 @@ setActive(0);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&+e.target.dataset.i!==active)setActive(+e.target.dataset.i)})},{rootMargin:'-35% 0px -55% 0px'});
 document.querySelectorAll('.ch').forEach(c=>io.observe(c));
 
-document.getElementById('grid').innerHTML=projects.map(p=>`<article class="card${p.w?' wide':''}"><div class="big">${p.big}<small>${p.bs}</small></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="go" href="${p.u}">${p.l||'View on GitHub'} →</a></article>`).join('');
+document.getElementById('grid').innerHTML=projects.map((p,i)=>`<article class="card${p.w?' wide':''}" data-p="${i}"><div class="big">${p.big}<small>${p.bs}</small></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><button class="open" data-p="${i}">${p.demo?'Try the demo':p.shots?'See screenshots':'See how it works'}</button><a class="go" href="${p.u}">${p.l||'View on GitHub'} →</a></div></article>`).join('');
+/* project pop-ups: screenshots, how it works, and live demos built from each repo's real output */
+const PD={"lead":{"months":["2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11"],"auc":{"logistic_regression":[0.571,0.558,0.591,0.607,0.568,0.598,0.664,0.616,0.682,0.624,0.7,0.618,0.756,0.726,0.693,0.825,0.79,0.749,0.735],"lightgbm":[0.555,0.57,0.592,0.59,0.529,0.586,0.631,0.587,0.679,0.605,0.696,0.635,0.719,0.696,0.719,0.817,0.81,0.784,0.744],"logistic_never_retrained":[0.571,0.55,0.55,0.525,0.627,0.543,0.421,0.59,0.447,0.58,0.567,0.555,0.519,0.576,0.601,0.544,0.603,0.494,0.584],"seller_rule":[0.509,0.532,0.54,0.553,0.539,0.589,0.641,0.588,0.65,0.586,0.638,0.598,0.685,0.669,0.642,0.734,0.698,0.686,0.628]},"lift":[[1,9.8,16.9,1.74],[2,19.7,32.2,1.64],[3,29.8,47.8,1.61],[4,39.8,58.8,1.48],[5,49.9,71.1,1.42],[6,59.7,81.7,1.37],[7,69.8,88.7,1.27],[8,79.8,93.4,1.17],[9,89.8,97.7,1.09],[10,100.0,100.0,1.0]],"top":[["L041179",0.78,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Job: retired"],["L041175",0.78,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Job: retired"],["L041099",0.78,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Job: student"],["L041098",0.77,0,"Contacted in an earlier campaign","Previous campaign outcome: success","Call day: wed"],["L041102",0.77,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Job: retired"],["L041093",0.76,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Call day: wed"],["L041111",0.76,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Contact channel: cellular"],["L041118",0.76,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Days since last contact: 1"],["L041115",0.75,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Contact channel: cellular"],["L041114",0.75,1,"Contacted in an earlier campaign","Previous campaign outcome: success","Contact channel: cellular"]],"last":"2010-11","n":128},"marg":{"rows":[["2026-01","Hawaii","Diesel",217800,24481.98,0.1124,4],["2026-01","Hawaii","Gasoline",224400,23878.03,0.1064,3],["2026-01","Hawaii","Jet Fuel",175700,19707.27,0.1122,2],["2026-01","Kauai","Diesel",99500,10047.83,0.101,5],["2026-01","Kauai","Gasoline",104900,11065.58,0.1055,4],["2026-01","Kauai","Jet Fuel",93400,11291.71,0.1209,1],["2026-01","Maui","Diesel",92200,9057.5,0.0982,2],["2026-01","Maui","Gasoline",40500,3700.15,0.0914,2],["2026-01","Maui","Jet Fuel",67800,6782.95,0.1,1],["2026-01","Oahu","Diesel",126900,11851.94,0.0934,0],["2026-01","Oahu","Gasoline",106000,13064.39,0.1232,0],["2026-01","Oahu","Jet Fuel",80400,9802.33,0.1219,3],["2026-02","Hawaii","Diesel",130700,12375.89,0.0947,5],["2026-02","Hawaii","Gasoline",160000,18101.24,0.1131,0],["2026-02","Hawaii","Jet Fuel",140700,16488.18,0.1172,0],["2026-02","Kauai","Diesel",73100,7467.2,0.1022,2],["2026-02","Kauai","Gasoline",108500,12766.09,0.1177,5],["2026-02","Kauai","Jet Fuel",83000,11240.99,0.1354,2],["2026-02","Maui","Diesel",91600,9113.39,0.0995,4],["2026-02","Maui","Gasoline",71300,6634.71,0.0931,3],["2026-02","Maui","Jet Fuel",64800,7266.87,0.1121,3],["2026-02","Oahu","Diesel",114300,10805.59,0.0945,1],["2026-02","Oahu","Gasoline",105200,11186.09,0.1063,1],["2026-02","Oahu","Jet Fuel",111300,10707.54,0.0962,2],["2026-03","Hawaii","Diesel",188800,23326.35,0.1236,4],["2026-03","Hawaii","Gasoline",238600,29416.07,0.1233,7],["2026-03","Hawaii","Jet Fuel",166900,18988.76,0.1138,2],["2026-03","Kauai","Diesel",92900,9553.55,0.1028,0],["2026-03","Kauai","Gasoline",109900,12802.28,0.1165,1],["2026-03","Kauai","Jet Fuel",81600,10417.67,0.1277,0],["2026-03","Maui","Diesel",102100,8695.12,0.0852,0],["2026-03","Maui","Gasoline",109200,13395.53,0.1227,1],["2026-03","Maui","Jet Fuel",52700,7524.12,0.1428,2],["2026-03","Oahu","Diesel",71300,6306.39,0.0884,2],["2026-03","Oahu","Gasoline",148900,18563.53,0.1247,3],["2026-03","Oahu","Jet Fuel",121000,12052.11,0.0996,3],["2026-04","Hawaii","Diesel",206700,18604.81,0.09,4],["2026-04","Hawaii","Gasoline",160600,17081.2,0.1064,6],["2026-04","Hawaii","Jet Fuel",166700,21206.25,0.1272,3],["2026-04","Kauai","Diesel",139100,11760.15,0.0845,0],["2026-04","Kauai","Gasoline",72900,7635.41,0.1047,2],["2026-04","Kauai","Jet Fuel",61400,7636.9,0.1244,2],["2026-04","Maui","Diesel",70000,7591.63,0.1085,1],["2026-04","Maui","Gasoline",90900,10547.68,0.116,2],["2026-04","Maui","Jet Fuel",101500,14294.34,0.1408,1],["2026-04","Oahu","Diesel",100400,10527.83,0.1049,0],["2026-04","Oahu","Gasoline",89700,9682.24,0.1079,1],["2026-04","Oahu","Jet Fuel",77800,9722.77,0.125,0],["2026-05","Hawaii","Diesel",199600,17209.06,0.0862,3],["2026-05","Hawaii","Gasoline",208900,25970.04,0.1243,5],["2026-05","Hawaii","Jet Fuel",153000,14069.9,0.092,3],["2026-05","Kauai","Diesel",89900,7428.9,0.0826,3],["2026-05","Kauai","Gasoline",134700,12230.7,0.0908,0],["2026-05","Kauai","Jet Fuel",75400,7526.89,0.0998,0],["2026-05","Maui","Diesel",108400,8274.93,0.0763,3],["2026-05","Maui","Gasoline",132900,14791.3,0.1113,2],["2026-05","Maui","Jet Fuel",123400,12104.33,0.0981,2],["2026-05","Oahu","Diesel",113500,10745.36,0.0947,0],["2026-05","Oahu","Gasoline",96600,9481.14,0.0981,2],["2026-05","Oahu","Jet Fuel",105100,11276.97,0.1073,2],["2026-06","Hawaii","Diesel",160100,16024.04,0.1001,2],["2026-06","Hawaii","Gasoline",160500,16984.54,0.1058,2],["2026-06","Hawaii","Jet Fuel",151500,13781.81,0.091,1],["2026-06","Kauai","Diesel",125900,10113.05,0.0803,0],["2026-06","Kauai","Gasoline",61500,6443.25,0.1048,0],["2026-06","Kauai","Jet Fuel",55500,4503.2,0.0811,2],["2026-06","Maui","Diesel",101600,9810.88,0.0966,2],["2026-06","Maui","Gasoline",105200,12058.51,0.1146,2],["2026-06","Maui","Jet Fuel",80900,8619.15,0.1065,1],["2026-06","Oahu","Diesel",126200,10575.76,0.0838,1],["2026-06","Oahu","Gasoline",170600,20514.71,0.1203,2],["2026-06","Oahu","Jet Fuel",75200,7647.98,0.1017,1]]},"dag":{"nodes":[{"id":"int_customer_tier_history","layer":"intermediate","mat":"view","desc":"SCD Type 2 price tier history rebuilt from the tier change log."},{"id":"int_sales_lines__priced","layer":"intermediate","mat":"view","desc":"Each invoice line with its as-of rack price and expected price from the pricing waterfall."},{"id":"int_date_spine","layer":"intermediate","mat":"view","desc":""},{"id":"int_rack_prices__daily","layer":"intermediate","mat":"view","desc":"Rack price for every day, terminal and product, carrying the last published price forward."},{"id":"rpt_island_margin_monthly","layer":"marts","mat":"table","desc":"Monthly margin and billing exceptions by island and product family."},{"id":"dim_customer_history","layer":"marts","mat":"table","desc":"SCD Type 2 customer dimension. One row per customer per price tier version, valid on [valid_from, valid_to). Facts join on customer_history_key to get the tier in effect on the sale date.\n"},{"id":"dim_terminal","layer":"marts","mat":"table","desc":"Loading terminals and the island each one serves."},{"id":"fct_sales_margin","layer":"marts","mat":"table","desc":"Grain is one invoice line. Measures margin over rack and price variance against the customer's agreement.\n"},{"id":"dim_product","layer":"marts","mat":"table","desc":""},{"id":"dim_date","layer":"marts","mat":"table","desc":"Calendar dimension. Plays two roles for sales (invoice date and rack publish date)."},{"id":"dim_customer","layer":"marts","mat":"table","desc":"Conformed customer dimension across all operating companies."},{"id":"stg_erp__products","layer":"staging","mat":"view","desc":""},{"id":"stg_erp__terminals","layer":"staging","mat":"view","desc":""},{"id":"stg_erp__customer_accounts","layer":"staging","mat":"view","desc":"One row per ERP account. Cleans account names and builds the account_key used by sales lines."},{"id":"stg_erp__tier_differentials","layer":"staging","mat":"view","desc":""},{"id":"stg_erp__price_agreements","layer":"staging","mat":"view","desc":""},{"id":"stg_erp__customer_profile","layer":"staging","mat":"ephemeral","desc":"Current-state customer master (overwrites tier in place). Source for snap_customer_profile."},{"id":"stg_erp__sales_lines","layer":"staging","mat":"view","desc":"Invoice lines, deduplicated to the latest load per invoice line."},{"id":"stg_erp__rack_prices","layer":"staging","mat":"view","desc":"Published rack prices (business days only)."},{"id":"stg_erp__customer_tier_changes","layer":"staging","mat":"view","desc":"Audit log of customer price tier changes."},{"id":"raw_customer_accounts","layer":"seed","mat":"seed","desc":""},{"id":"raw_terminals","layer":"seed","mat":"seed","desc":""},{"id":"raw_products","layer":"seed","mat":"seed","desc":""},{"id":"raw_sales_lines","layer":"seed","mat":"seed","desc":""},{"id":"raw_price_agreements","layer":"seed","mat":"seed","desc":""},{"id":"raw_customer_tier_changes","layer":"seed","mat":"seed","desc":""},{"id":"raw_tier_differentials","layer":"seed","mat":"seed","desc":""},{"id":"raw_rack_prices","layer":"seed","mat":"seed","desc":""},{"id":"snap_customer_profile","layer":"snapshot","mat":"snapshot","desc":"Type 2 history of the ERP customer master, captured by dbt snapshot. Each time the tier changes, the old row is closed (dbt_valid_to) and a new row opens, using the ERP's updated_at as the business effective date.\n"}],"edges":[["stg_erp__customer_accounts","int_customer_tier_history"],["stg_erp__customer_tier_changes","int_customer_tier_history"],["stg_erp__sales_lines","int_sales_lines__priced"],["stg_erp__customer_accounts","int_sales_lines__priced"],["int_customer_tier_history","int_sales_lines__priced"],["stg_erp__products","int_sales_lines__priced"],["stg_erp__price_agreements","int_sales_lines__priced"],["int_rack_prices__daily","int_sales_lines__priced"],["stg_erp__tier_differentials","int_sales_lines__priced"],["stg_erp__rack_prices","int_date_spine"],["stg_erp__sales_lines","int_date_spine"],["int_date_spine","int_rack_prices__daily"],["stg_erp__rack_prices","int_rack_prices__daily"],["fct_sales_margin","rpt_island_margin_monthly"],["dim_date","rpt_island_margin_monthly"],["dim_terminal","rpt_island_margin_monthly"],["dim_product","rpt_island_margin_monthly"],["int_customer_tier_history","dim_customer_history"],["stg_erp__terminals","dim_terminal"],["int_sales_lines__priced","fct_sales_margin"],["stg_erp__products","dim_product"],["int_date_spine","dim_date"],["stg_erp__customer_accounts","dim_customer"],["int_customer_tier_history","dim_customer"],["raw_products","stg_erp__products"],["raw_terminals","stg_erp__terminals"],["raw_customer_accounts","stg_erp__customer_accounts"],["raw_tier_differentials","stg_erp__tier_differentials"],["raw_price_agreements","stg_erp__price_agreements"],["stg_erp__customer_accounts","stg_erp__customer_profile"],["stg_erp__customer_tier_changes","stg_erp__customer_profile"],["raw_sales_lines","stg_erp__sales_lines"],["raw_rack_prices","stg_erp__rack_prices"],["raw_customer_tier_changes","stg_erp__customer_tier_changes"],["stg_erp__customer_profile","snap_customer_profile"]],"tests":68}};
+const pm=document.getElementById('pm'),pmBody=pm.querySelector('.pm-body'),pmTabs=pm.querySelector('.pm-tabs'),pmHead=pm.querySelector('.pm-head');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let curP=null;
+const openProject=i=>{const p=projects[i];curP=p;
+ pmHead.innerHTML=`<div class="big">${p.big}<small>${p.bs}</small></div><h3 id="pmTitle">${p.t}</h3><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="pm-link" href="${p.u}" target="_blank" rel="noopener">${p.l||'View code on GitHub'} →</a>`;
+ const tabs=[];if(p.demo)tabs.push(['demo','Try it']);if(p.shots)tabs.push(['shots',p.shots.length>1?'Screenshots':'Screenshot']);tabs.push(['how','How it works']);
+ pmTabs.innerHTML=tabs.map(([k,l],j)=>`<button role="tab" data-t="${k}" aria-selected="${j===0}">${l}</button>`).join('');
+ showTab(tabs[0][0]);
+ if(pm.showModal){pm.showModal()}else pm.setAttribute('open','');document.body.classList.add('pm-open');pm.querySelector('.pm-x').focus()};
+const closeP=()=>{pm.close?pm.close():pm.removeAttribute('open')};
+pm.addEventListener('close',()=>document.body.classList.remove('pm-open'));
+pm.querySelector('.pm-x').addEventListener('click',closeP);
+pm.addEventListener('click',e=>{if(e.target===pm)closeP()});
+pmTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pmTabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));showTab(b.dataset.t)});
+const showTab=t=>{const p=curP;
+ if(t==='how')pmBody.innerHTML=`<ul class="pm-how">${p.how.map(h=>`<li>${h}</li>`).join('')}</ul>`;
+ if(t==='shots')renderShots(p);
+ if(t==='demo')DEMOS[p.demo](pmBody);
+ pmBody.scrollTop=0};
+const renderShots=p=>{let k=0;
+ pmBody.innerHTML=`<figure class="shot"><img alt=""><figcaption></figcaption></figure>${p.shots.length>1?`<div class="thumbs">${p.shots.map((s,j)=>`<button aria-label="${esc(s[1])}"><img src="${s[0]}" alt="" loading="lazy"></button>`).join('')}</div>`:''}${p.shotNote?`<p class="pm-note">${p.shotNote}</p>`:''}`;
+ const img=pmBody.querySelector('.shot img'),cap=pmBody.querySelector('figcaption'),th=[...pmBody.querySelectorAll('.thumbs button')];
+ const go=j=>{k=(j+p.shots.length)%p.shots.length;img.src=p.shots[k][0];img.alt=p.shots[k][1];cap.textContent=p.shots[k][1]+(p.shots.length>1?`  (${k+1} of ${p.shots.length})`:'');th.forEach((b,x)=>b.classList.toggle('on',x===k))};
+ th.forEach((b,j)=>b.addEventListener('click',()=>go(j)));img.addEventListener('click',()=>go(k+1));go(0);
+ pmBody.onkeydown=null;pm.onkeydown=e=>{if(!pmBody.querySelector('.shot'))return;if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)}};
+const svgEl=(w,h,inner,cls='')=>`<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+
+const DEMOS={
+/* FloodWatch: the composite score from utils/risk_engine.py, ported line for line */
+flood(el){
+ const F=[['precip','Chance of rain',0,100,60,'%'],['offline','Pump stations offline',0,5,0,''],['standby','Pump stations on standby',0,5,1,''],['turb','Power turbines online (of 3)',0,3,3,''],['cap','Drainage system capacity',40,100,93,'%'],['alerts','Active NWS flood alerts',0,3,0,''],['river','Mississippi River stage',0,25,8,' ft']];
+ const presets={'Clear day':{precip:5,offline:0,standby:0,turb:3,cap:100,alerts:0,river:6,imm:0},'Heavy rain':{precip:85,offline:0,standby:1,turb:3,cap:93,alerts:1,river:9,imm:0},'Rain with pumps down':{precip:85,offline:2,standby:1,turb:1,cap:68,alerts:2,river:9,imm:1},'Major storm':{precip:95,offline:3,standby:2,turb:1,cap:60,alerts:3,river:18,imm:1}};
+ el.innerHTML=`<p class="pm-lead">Move the sliders to see how FloodWatch scores flood risk for a neighborhood. This is the app's real scoring logic from <code>utils/risk_engine.py</code>, ported to run in your browser.</p>
+ <div class="pre">${Object.keys(presets).map(k=>`<button data-p="${k}">${k}</button>`).join('')}</div>
+ <div class="fw"><div class="fw-in">${F.map(([k,l,a,b,v,u])=>`<label><span>${l}<b id="fv_${k}"></b></span><input type="range" id="f_${k}" min="${a}" max="${b}" value="${v}" data-u="${u}"></label>`).join('')}<label class="chk"><input type="checkbox" id="f_imm"> An alert is marked Immediate</label></div>
+ <div class="fw-out"><div class="fw-score"><b id="fwS"></b><span id="fwL"></span></div><div class="fw-meter"><i id="fwM"></i></div><div id="fwC"></div><p class="pm-note">Weights: infrastructure 40%, weather 30%, alerts 20%, river 10%.</p></div></div>`;
+ const g=id=>el.querySelector('#'+id),cl=(v,lo=0,hi=100)=>Math.trunc(Math.max(lo,Math.min(hi,v)));
+ const calc=()=>{const v={};F.forEach(([k])=>{v[k]=+g('f_'+k).value;g('fv_'+k).textContent=' '+v[k]+g('f_'+k).dataset.u});const imm=g('f_imm').checked;
+  let w=10;const p=v.precip;if(p>80)w+=70;else if(p>60)w+=50;else if(p>40)w+=30;else if(p>20)w+=15;w=cl(w);
+  let inf=5+v.offline*18+v.standby*6;if(v.turb<3)inf+=(3-v.turb)*15;if(v.cap<70)inf+=20;else if(v.cap<85)inf+=10;inf=cl(inf);
+  let al=v.alerts>=3?95:v.alerts>=2?80:v.alerts>=1?60:0;if(imm&&v.alerts>=1)al=Math.min(al+20,100);al=cl(al);
+  const r=v.river;let wa=r>20?80:r>17?60:r>14?30:r>10?15:0;
+  const s=Math.round(w*.3+inf*.4+al*.2+wa*.1),[lv,col]=s<25?['LOW','#10b981']:s<50?['MODERATE','#f59e0b']:s<75?['HIGH','#ef4444']:['CRITICAL','#a855f7'];
+  g('fwS').textContent=s;g('fwS').style.color=col;g('fwL').textContent=lv+' RISK';g('fwL').style.color=col;g('fwM').style.width=s+'%';g('fwM').style.background=col;
+  g('fwC').innerHTML=[['Infrastructure',inf,.4],['Weather',w,.3],['Alerts',al,.2],['River level',wa,.1]].map(([n,x,wt])=>`<div class="fw-row"><span>${n}</span><div><i style="width:${x}%"></i></div><b>${x}</b></div>`).join('')};
+ el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+ el.querySelector('.pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ps=presets[b.dataset.p];F.forEach(([k])=>g('f_'+k).value=ps[k]);g('f_imm').checked=!!ps.imm;calc()});
+ calc()},
+
+/* Lead prioritization: the backtest, lift, and ranked call list from the gold Delta tables */
+lead(el){const L=PD.lead,M=[['logistic_regression','Logistic regression (retrained monthly)','var(--route)',''],['lightgbm','LightGBM (retrained monthly)','var(--brown)','6 4'],['seller_rule','Seller rule','var(--ink)','2 4'],['logistic_never_retrained','Never retrained','#8a9aa3','']];
+ const on=new Set(['logistic_regression','seller_rule','logistic_never_retrained']);
+ el.innerHTML=`<p class="pm-lead">Each month, the model is trained only on earlier months and then ranks that month's calls. Toggle the models and hover the chart to compare them. Data: the public UCI Bank Marketing dataset (41,188 calls).</p>
+ <div class="pre lg" id="lm">${M.map(([k,l,c])=>`<button data-k="${k}" aria-pressed="${on.has(k)}"><i style="background:${c}"></i>${l}</button>`).join('')}</div>
+ <div class="chartbox" id="lc"></div><p class="tip" id="ltip">Hover a month to see each model's AUC.</p>
+ <h4 class="pm-h">If sellers called the top-ranked leads first</h4><div class="chartbox" id="lift"></div>
+ <h4 class="pm-h">Top of the call list for ${L.last} (${L.n} leads), with reason codes</h4>
+ <div class="tbl"><table><thead><tr><th>Lead</th><th>Score</th><th>Why it ranks high</th><th>Converted</th></tr></thead><tbody>${L.top.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1].toFixed(2)}</b></td><td>${r.slice(3).map(x=>`<span class="rc">${esc(x)}</span>`).join('')}</td><td>${r[2]?'Yes':'No'}</td></tr>`).join('')}</tbody></table></div>`;
+ const W=860,H=300,P={l:44,r:34,t:14,b:34},n=L.months.length,x=i=>P.l+i*(W-P.l-P.r)/(n-1),y=v=>P.t+(0.88-v)/(0.88-0.4)*(H-P.t-P.b);
+ const draw=()=>{let s='';[.4,.5,.6,.7,.8].forEach(v=>s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" class="gl${v===.5?' gl5':''}"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" class="ax">${v.toFixed(1)}</text>`);
+  L.months.forEach((m,i)=>{if(i%3===0)s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" class="ax">${m}</text>`});
+  M.forEach(([k,,c,d])=>{if(!on.has(k))return;s+=`<path d="${L.auc[k].map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')}" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="${d}" stroke-linejoin="round"/>`});
+  s+=`<line id="lh" y1="${P.t}" y2="${H-P.b}" class="hov" style="display:none"/><rect x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${H-P.t-P.b}" fill="transparent" id="lhit"/>`;
+  el.querySelector('#lc').innerHTML=svgEl(W,H,s,'ch');
+  const hit=el.querySelector('#lhit'),hl=el.querySelector('#lh'),tip=el.querySelector('#ltip'),sv=el.querySelector('#lc svg');
+  hit.addEventListener('pointermove',e=>{const r=sv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/((W-P.l-P.r)/(n-1)))));hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.style.display='';
+   tip.innerHTML=`<b>${L.months[i]}</b>: `+M.filter(([k])=>on.has(k)).map(([k,l,c])=>`<span style="color:${c}">${l.split(' (')[0]} ${L.auc[k][i].toFixed(3)}</span>`).join(' · ')})};
+ el.querySelector('#lm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()});draw();
+ const LW=860,LH=230,bw=(LW-60)/10;let s='';L.lift.forEach(([d,cl,cc,lf],i)=>{const h=cc/100*(LH-60),X=40+i*bw;s+=`<rect x="${X+6}" y="${LH-30-h}" width="${bw-12}" height="${h}" rx="4" class="bar"/><line x1="${X+6}" x2="${X+bw-6}" y1="${LH-30-cl/100*(LH-60)}" y2="${LH-30-cl/100*(LH-60)}" class="base"/><text x="${X+bw/2}" y="${LH-34-h}" text-anchor="middle" class="bv">${Math.round(cc)}%</text><text x="${X+bw/2}" y="${LH-12}" text-anchor="middle" class="ax">top ${d*10}%</text>`});
+ el.querySelector('#lift').innerHTML=svgEl(LW,LH,s,'ch')+`<p class="pm-note">Bars show the share of conversions reached after calling each slice of the ranked list. The dark line is what random calling would reach. Calling the top 20% of leads reaches ${L.lift[1][2]}% of conversions, ${L.lift[1][3]}x random.</p>`},
+
+/* Fuel pricing dbt: lineage from target/manifest.json and the island margin mart from DuckDB */
+dbt(el){const D=PD.dag,R=PD.marg.rows;
+ const layers=['seed','staging','snapshot','intermediate','marts'],names={seed:'Raw ERP extracts (seeds)',staging:'Staging',snapshot:'Snapshot (SCD2)',intermediate:'Intermediate',marts:'Marts'};
+ el.innerHTML=`<p class="pm-lead">The project's lineage, read from dbt's manifest. Hover or tap a model to trace what feeds it and what it feeds. ${D.tests} data tests run on every push.</p>
+ <div class="dagwrap"><div id="dag"></div></div><p class="tip" id="dtip">Hover a model to see its description.</p>
+ <h4 class="pm-h">Explore the island margin mart</h4><p class="pm-note">Output of <code>rpt_island_margin_monthly</code>, built from the repo's synthetic ERP data.</p>
+ <div class="pre" id="isl">${['All islands','Hawaii','Kauai','Maui','Oahu'].map((k,i)=>`<button data-v="${k}" aria-pressed="${i===0}">${k}</button>`).join('')}</div>
+ <div class="pre" id="prd">${['All products','Diesel','Gasoline','Jet Fuel'].map((k,i)=>`<button data-v="${k}" aria-pressed="${i===0}">${k}</button>`).join('')}</div>
+ <div class="chartbox" id="mg"></div>`;
+ const col={};layers.forEach(l=>col[l]=D.nodes.filter(n=>n.layer===l));
+ const CW=232,NH=30,GAP=8,W=layers.length*CW+20,maxN=Math.max(...layers.map(l=>col[l].length)),H=40+maxN*(NH+GAP),pos={};
+ layers.forEach((l,ci)=>{const arr=col[l],off=40+(maxN-arr.length)*(NH+GAP)/2;arr.forEach((n,j)=>pos[n.id]={x:10+ci*CW,y:off+j*(NH+GAP)})});
+ let s=layers.map((l,ci)=>`<text x="${10+ci*CW}" y="18" class="lay">${names[l]}</text>`).join('');
+ D.edges.forEach(([a,b])=>{if(!pos[a]||!pos[b])return;const A=pos[a],B=pos[b],x1=A.x+208,y1=A.y+NH/2,x2=B.x,y2=B.y+NH/2,mx=(x1+x2)/2;s+=`<path class="ed" data-a="${a}" data-b="${b}" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`});
+ D.nodes.forEach(n=>{const p=pos[n.id];s+=`<g class="nd l-${n.layer}" data-id="${n.id}" tabindex="0" transform="translate(${p.x},${p.y})"><rect width="208" height="${NH}" rx="7"/><text x="10" y="${NH/2+4}">${n.id.length>26?n.id.slice(0,25)+'…':n.id}</text></g>`});
+ el.querySelector('#dag').innerHTML=svgEl(W,H,s,'dag');
+ const up={},dn={};D.edges.forEach(([a,b])=>{(dn[a]=dn[a]||[]).push(b);(up[b]=up[b]||[]).push(a)});
+ const walk=(id,g,acc)=>{(g[id]||[]).forEach(x=>{if(!acc.has(x)){acc.add(x);walk(x,g,acc)}});return acc};
+ const sv=el.querySelector('#dag svg'),tip=el.querySelector('#dtip');
+ const hi=id=>{if(!id){sv.classList.remove('foc');return}const set=new Set([id,...walk(id,up,new Set()),...walk(id,dn,new Set())]);sv.classList.add('foc');
+  sv.querySelectorAll('.nd').forEach(g=>g.classList.toggle('lit',set.has(g.dataset.id)));sv.querySelectorAll('.ed').forEach(p=>p.classList.toggle('lit',set.has(p.dataset.a)&&set.has(p.dataset.b)));
+  const n=D.nodes.find(x=>x.id===id);tip.innerHTML=`<b>${n.id}</b> <span class="rc">${n.mat||n.layer}</span> ${esc(n.desc||'')}`};
+ sv.querySelectorAll('.nd').forEach(g=>{g.addEventListener('pointerenter',()=>hi(g.dataset.id));g.addEventListener('focus',()=>hi(g.dataset.id));g.addEventListener('click',()=>hi(g.dataset.id))});
+ sv.addEventListener('pointerleave',()=>hi(null));
+ let isl='All islands',prd='All products';
+ const mdraw=()=>{const ms=[...new Set(R.map(r=>r[0]))],v=ms.map(m=>{const rs=R.filter(r=>r[0]===m&&(isl==='All islands'||r[1]===isl)&&(prd==='All products'||r[2]===prd)),g=rs.reduce((a,r)=>a+r[3],0),ma=rs.reduce((a,r)=>a+r[4],0),ex=rs.reduce((a,r)=>a+r[6],0);return{m,g,mpg:g?ma/g:0,ex}});
+  const W=860,H=250,mx=Math.max(...v.map(d=>d.mpg))*1.2||1,bw=(W-40)/v.length;let s='';
+  v.forEach((d,i)=>{const h=d.mpg/mx*(H-70),X=20+i*bw;s+=`<rect x="${X+10}" y="${H-40-h}" width="${bw-20}" height="${h}" rx="5" class="bar"/><text x="${X+bw/2}" y="${H-46-h}" text-anchor="middle" class="bv">$${d.mpg.toFixed(3)}/gal</text><text x="${X+bw/2}" y="${H-22}" text-anchor="middle" class="ax">${d.m}</text><text x="${X+bw/2}" y="${H-6}" text-anchor="middle" class="ax">${(d.g/1000).toFixed(0)}K gal · ${d.ex} off-contract</text>`});
+  el.querySelector('#mg').innerHTML=svgEl(W,H,s,'ch')};
+ const grp=(id,set)=>el.querySelector(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);mdraw()});
+ grp('#isl',v=>isl=v);grp('#prd',v=>prd=v);mdraw()}
+};
+
+document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('[data-p]');if(c)openProject(+c.dataset.p)});
 
 /* motion: pointer glow, ripples, reveals, count-up, card spotlight, nav highlight */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
