@@ -85,6 +85,15 @@ h2{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spac
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .it{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--sea) 18%,var(--panel))}
 .it b{display:block;font-weight:800;line-height:1.3}
+.it.anchor{grid-column:1/-1;border:1px solid color-mix(in srgb,var(--route) 35%,var(--line));border-left:5px solid var(--route);padding:16px 18px;background:color-mix(in srgb,var(--route) 7%,var(--panel))}
+.it.anchor:not(:first-child){margin-top:12px}
+.it.anchor b{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.org{display:block;font-style:normal;font-weight:600;color:var(--brown);margin-top:2px}
+.ah{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--route);color:#fff;border-radius:999px;padding:3px 11px 2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.badge svg{width:14px;height:14px;fill:currentColor}
+.when{font-size:14px;font-weight:600;color:var(--soft)}
+
 .it p{margin:4px 0 0;font-size:15px;color:var(--soft)}
 .it a{color:var(--route);font-weight:600;text-decoration:none;font-size:15px}
 .it a:hover{text-decoration:underline}
@@ -230,23 +239,23 @@ const GH='https://github.com/vinhtran1707/';
 const stops=[
  {id:'mel',name:'Melbourne',short:'Melbourne',years:'2022 to 2025',note:'RMIT University',groups:[
   {k:'Study',items:[
-   {t:'Bachelor of Business, RMIT',d:`International Business, minor in Accounting, ${N('3.71')} GPA`},
+   {a:'Degree',t:'Bachelor of Business',org:'RMIT University, Melbourne',when:'Feb 2022 to Apr 2025',d:`Major in International Business, minor in Accounting, ${N('3.71')} GPA`},
    {t:'Highest Performance Business Capstone Award',d:`Top ${N('10%')} of the International Business class`}]},
   {k:'Teaching',items:[
-   {t:'Career Peer Coach',d:'Helped fellow students with resumes, applications, and interview preparation'}]}]},
+   {a:'Position',t:'Career Peer Coach',org:'RMIT University',d:'Helped fellow students with resumes, applications, and interview preparation'}]}]},
  {id:'vn',name:'Vietnam',short:'Vietnam',years:'2023 to 2025',note:'Family business',groups:[
   {k:'Work',items:[
-   {t:'Family Airbnb business',d:`Ran operations for ${N('6')} rental properties`},
+   {a:'Position',t:'Operations',org:'Family Airbnb business, Ho Chi Minh City',when:'Jul 2023 to Feb 2025',d:`Ran operations for ${N('6')} rental properties across Airbnb, Booking.com, and Trip.com`},
    {t:'Guest analytics',d:`Studied booking behavior across ${N('200+')} guests, lifting repeat bookings ${N('35%')}`},
    {t:'Margin growth',d:`Grew margin by ${N('210%')} through pricing and operations changes`}]}]},
  {id:'sg',name:'Singapore',short:'Singapore',years:'2024 to 2025',note:'Deloitte',groups:[
   {k:'Work',items:[
-   {t:'Deloitte, Business Development Analyst',d:`DCF and sensitivity models comparing ${N('3+')} options on a ${N('$30M+')} transaction`},
+   {a:'Position',t:'Business Development Analyst',org:'Deloitte, Singapore',when:'Mar 2024 to Aug 2025',d:`DCF and sensitivity models comparing ${N('3+')} options on a ${N('$30M+')} transaction`},
    {t:'Capex scenario modeling',d:`With Finance, Strategy, and ESG teams, found about ${N('5%')} potential capex savings`},
    {t:'Industry benchmarking in Power BI',d:`Energy, utilities, and manufacturing dashboards cut screening time ${N('20%')}`}]}]},
  {id:'nola',name:'New Orleans',short:'NOLA',years:'2025 to 2026',note:'Tulane University',groups:[
   {k:'Study',items:[
-   {t:'MS Business Analytics & AI, Tulane',d:`${N('4.0')} GPA, minor in Energy, Academic Excellence Fellowship (top ${N('10%')}), Dean's List`},
+   {a:'Degree',t:'Master of Science, Business Analytics & AI',org:'A.B. Freeman School of Business, Tulane University',when:'Aug 2025 to Dec 2026',d:`${N('4.0')} GPA, minor in Energy, Academic Excellence Fellowship (top ${N('10%')}), Dean's List`},
    {t:'Analytics coursework',d:'SQL Data Fundamentals and BI, Advanced Modeling, Econometrics and Forecasting, Machine Learning, Multi-agent Systems'},
    {t:'Research Methods',d:'SPSS and R, including moderation and mediation analysis'},
    {t:'Web Analytics',d:'Built Vinh Tran Analytics, a WordPress consulting site, and a team SEO audit of New Orleans School of Cooking in Semrush'},
@@ -255,14 +264,14 @@ const stops=[
    {t:'Crude oil price forecast',d:'Owned the Monte Carlo simulation for the team research pitch book'},
    {t:'Road usage charge research',d:'Researched U.S. mileage-based user fee programs and state pilots for a professor'}]},
   {k:'Work',items:[
-   {t:'Phelps Dunbar, Business Analytics Intern',d:`GPT text classifier routing legal emails across ${N('8')} categories at ${N('95%+')} accuracy`},
+   {a:'Position',t:'Business Analytics Intern',org:'Phelps Dunbar, New Orleans',when:'Aug 2025 to May 2026',d:`GPT text classifier routing legal emails across ${N('8')} categories at ${N('95%+')} accuracy`},
    {t:'Phelps Dunbar data pipeline',d:`Python pipeline over ${N('340K+')} daily and ${N('53K+')} weekly records with anomaly detection`},
    {t:'Phelps Dunbar dashboards',d:`Aderant billing reporting across ${N('100+')} timekeepers and a case dashboard saving about ${N('10 hours')} a week`},
    {t:'Attorney billable-hour model',d:`XGBoost and logistic regression on a synthesized set of ${N('338K+')} attorney-days, served in a branded Streamlit app`},
-   {t:'Tulane Graduate Assistant',d:`Relational Airtable system coordinating referrals for ${N('2,000')} students, consultants, and industry experts`},
+   {a:'Position',t:'Business Analytics Graduate Assistant',org:'Tulane University, Freeman School of Business',when:'Aug 2025 to present',d:`Relational Airtable system coordinating referrals for ${N('2,000')} students, consultants, and industry experts`},
    {t:'Tulane registration automation',d:'Office Scripts and Power Automate flow matching students by ID and updating call status for a leadership report'}]},
   {k:'Teaching',items:[
-   {t:'Grader, Intro to Business Analytics',d:'Graded simulation and Excel Solver optimization assignments across multiple cohorts with detailed feedback'}]},
+   {a:'Position',t:'Grader, Intro to Business Analytics',org:'Tulane University',d:'Graded simulation and Excel Solver optimization assignments across multiple cohorts with detailed feedback'}]},
   {k:'Projects',items:[
    {t:'FloodWatch NOLA',d:'Flood risk assistant for the Freeman BoodleBox AI Innovation Challenge, now on Amazon Bedrock',u:GH+'FloodWatch-NOLA-with-Live-Dashboard'},
    {t:'Australian wildfire risk',d:`${N('288,876')} satellite records, R² ${N('0.92')}, ${N('88.9%')} recall`,u:GH+'-Australian-Bushfire-Risk-Prediction-Using-Machine-Learning'},
@@ -271,11 +280,11 @@ const stops=[
    {t:'Bangkok Airbnb dashboard',d:'Team Tableau dashboard with GitHub documentation'}]}]},
  {id:'now',name:'Honolulu and San Antonio',short:'Today',years:'2026, today',note:'Production data work',groups:[
   {k:'Work',items:[
-   {t:'Maui Oil, Business Systems Data Analyst',d:`Steering committee for a Snowflake migration across ${N('4')} companies and ${N('189')} legacy reports, including Access databases`},
+   {a:'Position',t:'Business Systems Data Analyst',org:'Maui Oil Company, Honolulu (remote)',when:'Mar 2026 to present',d:`Steering committee for a Snowflake migration across ${N('4')} companies and ${N('189')} legacy reports, including Access databases`},
    {t:'Maui Oil pricing analytics',d:`Power BI semantic models for ${N('10')} executives and owners, surfacing gaps behind a ${N('5%')} margin improvement`},
    {t:'Maui Oil data platform',d:`T-SQL stored procedures, Snowflake security and cost controls, and a tax reconciliation saving about ${N('4 hours')} a month`},
    {t:'Maui Oil forecasting',d:`XGBoost price forecasts on EIA data across ${N('6+')} fuel products, presented to the CEO and board`},
-   {t:'KIRBI Systems, DrawFlow OS',d:`Compliance platform for a ${N('$4.38M')} HUD-funded housing project, V1 to V4, ${N('17')}-table schema with row-level security`},
+   {a:'Position',t:'Systems & Infrastructure Engineer',org:'KIRBI Systems / Rounds Development Group, San Antonio',when:'Apr 2026 to Sep 2026',d:`Built DrawFlow OS, a compliance platform for a ${N('$4.38M')} HUD-funded housing project, V1 to V4, ${N('17')}-table schema with row-level security`},
    {t:'DrawFlow OS features',d:`${N('5')} role-gated dashboards, a contractor submission portal, AIA G702/G703 draw data, and a draw eligibility trigger`},
    {t:'Blue Flamingo booking system',d:`Stripe checkout, ${N('9')}-table Supabase schema, and edge functions for bookings, catering, and tables`},
    {t:'Clark Transportation integration',d:'Connecting HubSpot, GA4, Google Ads, and webhooks for a transportation platform',tag:'In progress'}]},
@@ -302,8 +311,9 @@ const projects=[
 
 const kinds=['All','Work','Projects','Study','Teaching','Life'];
 let kind='All',query='';
+const IC={Degree:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9L12 4Zm-6 9.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7-6-2.7Z"/></svg>',Position:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2ZM2 15h8v1h4v-1h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4Z"/></svg>'};
 const strip=s=>s.replace(/<[^>]+>/g,'');
-document.getElementById('chapters').innerHTML=stops.map((s,i)=>`<article class="ch" id="${s.id}" data-i="${i}"><header><b>${s.name}</b><i>${s.years}</i><span>Port ${i+1} of ${stops.length} · ${s.note}</span></header>${s.groups.map(g=>`<div class="grp"><h4>${g.k}</h4><div class="items">${g.items.map(it=>`<div class="it" data-k="${g.k}" data-s="${strip(it.t+' '+it.d+' '+(it.tag||'')+' '+s.name+' '+g.k).toLowerCase()}"><b>${it.t}</b><p>${it.d}</p>${it.tag?`<span class="tag">${it.tag}</span>`:''}${it.u?`<p><a href="${it.u}">${it.l||'GitHub'} →</a></p>`:''}</div>`).join('')}</div></div>`).join('')}</article>`).join('')+'<p class="empty hide" id="empty">Nothing matches that search. Try a tool name like SQL or Power BI.</p>';
+document.getElementById('chapters').innerHTML=stops.map((s,i)=>`<article class="ch" id="${s.id}" data-i="${i}"><header><b>${s.name}</b><i>${s.years}</i><span>Port ${i+1} of ${stops.length} · ${s.note}</span></header>${s.groups.map(g=>`<div class="grp"><h4>${g.k}</h4><div class="items">${g.items.map(it=>`<div class="it${it.a?' anchor':''}" data-k="${g.k}" data-s="${strip(it.t+' '+(it.org||'')+' '+it.d+' '+(it.tag||'')+' '+s.name+' '+g.k).toLowerCase()}">${it.a?`<div class="ah"><span class="badge">${IC[it.a]}${it.a}</span>${it.when?`<span class="when">${it.when}</span>`:''}</div>`:''}<b>${it.t}</b>${it.org?`<em class="org">${it.org}</em>`:''}<p>${it.d}</p>${it.tag?`<span class="tag">${it.tag}</span>`:''}${it.u?`<p><a href="${it.u}">${it.l||'GitHub'} →</a></p>`:''}</div>`).join('')}</div></div>`).join('')}</article>`).join('')+'<p class="empty hide" id="empty">Nothing matches that search. Try a tool name like SQL or Power BI.</p>';
 const total=document.querySelectorAll('.it').length;
 const chips=document.getElementById('chips');
 chips.innerHTML=kinds.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='All'}">${k}</button>`).join('');
@@ -341,7 +351,7 @@ const drawGlobe=()=>{const W=gBox.clientWidth,H=gBox.clientHeight;if(!W||!H)retu
  el.air.setAttribute('cx',W/2);el.air.setAttribute('cy',H/2);el.air.setAttribute('r',R*zoom*1.12);
  const sph=gp({type:'Sphere'});el.sea.setAttribute('d',sph);el.shade.setAttribute('d',sph);
  el.grat.setAttribute('d',gp(grat)||'');el.land.setAttribute('d',gp(land)||'');el.bord.setAttribute('d',gp(borders)||'');el.fut.setAttribute('d',gp(allLegs)||'');
- const n=Math.floor(P),t=P-n,done=legs.slice(0,Math.min(n,legs.length)).map(l=>[l.a,l.b]);if(n<legs.length&&t>.002)done.push([legs[n].a,legs[n].f(t)]);
+ P=Math.max(0,Math.min(legs.length,P));const n=Math.floor(P),t=P-n,done=legs.slice(0,Math.min(n,legs.length)).map(l=>[l.a,l.b]);if(n<legs.length&&t>.002)done.push([legs[n].a,legs[n].f(t)]);
  el.done.setAttribute('d',done.length?gp({type:'MultiLineString',coordinates:done})||'':'');
  const ctr=[-rot[0],-rot[1]],tp=proj(c);el.trav.setAttribute('cx',tp[0]);el.trav.setAttribute('cy',tp[1]);
  pins.forEach((g,k)=>{const pl=places[k],vis=d3.geoDistance(pl.c,ctr)<Math.PI/2-.06,xy=proj(pl.c);g.style.opacity=vis?1:0;g.style.pointerEvents=vis?'':'none';g.setAttribute('transform',`translate(${xy[0]},${xy[1]})`);
