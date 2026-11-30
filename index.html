@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE   personal site, confident and calm, every piece of work findable by a hiring manager
-   IDEA    a navigator's route chart: five ports on one magenta route, each port a chapter of work
+   IDEA    a navigator's route chart: six ports on one magenta route, each port a chapter of work
    PICTURE a real globe pinned beside the journey that flies the route as you scroll
    COLOUR  sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e; night #0d1c24
    TYPE    Overpass 800 for names and numbers, Overpass 400 for text
@@ -179,7 +179,7 @@ nav a.cur{color:var(--route)}
 <span class="count" id="count"></span>
 </div>
 <div class="journey">
-<aside class="side"><div><div class="globe" id="globeBox"><svg id="globeSvg" role="img" aria-label="Globe showing the route from Melbourne to Vietnam, Singapore, New Orleans, Honolulu, and San Antonio"></svg></div><h3 id="activeName"></h3><p id="activeYears"></p><p class="hint">Drag to spin the globe. Click a pin to jump to that chapter.</p></div></aside>
+<aside class="side"><div><div class="globe" id="globeBox"><svg id="globeSvg" role="img" aria-label="Globe showing the route from Vancouver to Melbourne, Vietnam, Singapore, New Orleans, Honolulu, and San Antonio"></svg></div><h3 id="activeName"></h3><p id="activeYears"></p><p class="hint">Drag to spin the globe. Click a pin to jump to that chapter.</p></div></aside>
 <div class="chapters" id="chapters"></div>
 </div>
 </div>
@@ -237,6 +237,9 @@ const WORLD={"type":"Topology","objects":{"countries":{"type":"GeometryCollectio
 const N=v=>`<span class="num">${v}</span>`;
 const GH='https://github.com/vinhtran1707/';
 const stops=[
+ {id:'van',name:'Vancouver',short:'Vancouver',years:'2018 to 2021',note:'Vancouver Technical Secondary',groups:[
+  {k:'Study',items:[
+   {a:'High school',t:'Vancouver Technical Secondary School',org:'Vancouver, BC, Canada',when:'2018 to 2021',d:`${N('3.91')} GPA, with AP Computer Science and AP Physics`}]}]},
  {id:'mel',name:'Melbourne',short:'Melbourne',years:'2022 to 2025',note:'RMIT University',groups:[
   {k:'Study',items:[
    {a:'Degree',t:'Bachelor of Business',org:'RMIT University, Melbourne',when:'Feb 2022 to Apr 2025',d:`Major in International Business, minor in Accounting, ${N('3.71')} GPA`},
@@ -311,7 +314,7 @@ const projects=[
 
 const kinds=['All','Work','Projects','Study','Teaching','Life'];
 let kind='All',query='';
-const IC={Degree:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9L12 4Zm-6 9.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7-6-2.7Z"/></svg>',Position:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2ZM2 15h8v1h4v-1h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4Z"/></svg>'};
+const IC={'High school':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9L12 4Zm-6 9.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7-6-2.7Z"/></svg>',Degree:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9L12 4Zm-6 9.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7-6-2.7Z"/></svg>',Position:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2ZM2 15h8v1h4v-1h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4Z"/></svg>'};
 const strip=s=>s.replace(/<[^>]+>/g,'');
 document.getElementById('chapters').innerHTML=stops.map((s,i)=>`<article class="ch" id="${s.id}" data-i="${i}"><header><b>${s.name}</b><i>${s.years}</i><span>Port ${i+1} of ${stops.length} · ${s.note}</span></header>${s.groups.map(g=>`<div class="grp"><h4>${g.k}</h4><div class="items">${g.items.map(it=>`<div class="it${it.a?' anchor':''}" data-k="${g.k}" data-s="${strip(it.t+' '+(it.org||'')+' '+it.d+' '+(it.tag||'')+' '+s.name+' '+g.k).toLowerCase()}">${it.a?`<div class="ah"><span class="badge">${IC[it.a]}${it.a}</span>${it.when?`<span class="when">${it.when}</span>`:''}</div>`:''}<b>${it.t}</b>${it.org?`<em class="org">${it.org}</em>`:''}<p>${it.d}</p>${it.tag?`<span class="tag">${it.tag}</span>`:''}${it.u?`<p><a href="${it.u}">${it.l||'GitHub'} →</a></p>`:''}</div>`).join('')}</div></div>`).join('')}</article>`).join('')+'<p class="empty hide" id="empty">Nothing matches that search. Try a tool name like SQL or Power BI.</p>';
 const total=document.querySelectorAll('.it').length;
@@ -332,9 +335,9 @@ let active=0;
 /* globe: the route flown on a real world map, following the chapter in view */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gBox=document.getElementById('globeBox'),gSvg=document.getElementById('globeSvg');
-const places=[{s:0,n:'Melbourne',c:[144.96,-37.81]},{s:1,n:'Vietnam',c:[106.66,10.78]},{s:2,n:'Singapore',c:[103.82,1.35]},{s:3,n:'New Orleans',c:[-90.07,29.95]},{s:4,n:'Honolulu',c:[-157.86,21.31]},{s:4,n:'San Antonio',c:[-98.49,29.42],below:1}];
+const places=[{s:0,n:'Vancouver',c:[-123.12,49.28]},{s:1,n:'Melbourne',c:[144.96,-37.81]},{s:2,n:'Vietnam',c:[106.66,10.78]},{s:3,n:'Singapore',c:[103.82,1.35]},{s:4,n:'New Orleans',c:[-90.07,29.95]},{s:5,n:'Honolulu',c:[-157.86,21.31]},{s:5,n:'San Antonio',c:[-98.49,29.42],below:1}];
 const legs=places.slice(1).map((pl,i)=>({a:places[i].c,b:pl.c,f:d3.geoInterpolate(places[i].c,pl.c)}));
-const stopP=[0,1,2,3,5];
+const stopP=[0,1,2,3,4,6];
 const land=topojson.feature(WORLD,WORLD.objects.land),borders=topojson.mesh(WORLD,WORLD.objects.countries,(a,b)=>a!==b),grat=d3.geoGraticule10();
 const allLegs={type:'MultiLineString',coordinates:legs.map(l=>[l.a,l.b])};
 gSvg.innerHTML=`<defs><radialGradient id="gShade" cx="36%" cy="30%" r="78%"><stop offset="0" style="stop-color:#fff;stop-opacity:.38"/><stop offset=".55" style="stop-color:#fff;stop-opacity:0"/><stop offset="1" style="stop-color:#00131c;stop-opacity:.28"/></radialGradient><radialGradient id="gAir"><stop offset=".84" style="stop-color:var(--route);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--route);stop-opacity:0"/></radialGradient></defs>
