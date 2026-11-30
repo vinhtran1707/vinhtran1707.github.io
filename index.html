@@ -155,24 +155,70 @@ nav a.cur{color:var(--route)}
 .links a:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.hero h1,.lead,.facts span{animation:none}.js .rv{opacity:1;transform:none}.stop.seen .pulse{animation:none}.it:hover,.card:hover,.links a:hover{transform:none}.ripple{display:none}}
 
+.kicker{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--route);animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.cta{margin-top:24px}
+.cta a:not(.primary){background:var(--land)}
+.nowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.nowcard{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--route);border-radius:14px;padding:20px 22px}
+.nowcard h3{margin:12px 0 2px;font-size:20px;font-weight:800;line-height:1.25}
+.nowcard ul{margin:12px 0 0;padding-left:18px;color:var(--soft)}
+.nowcard li{margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:22px}
+.stats>div{border-top:3px solid var(--brown);padding-top:14px}
+.skip{color:var(--route);font-weight:700}
+.jumpnow{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--route);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px color-mix(in srgb,var(--route) 35%,transparent);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.jumpnow svg{width:18px;height:18px}
+.jumpnow.show{opacity:1;transform:none;pointer-events:auto}
+.jumpnow:hover{filter:brightness(1.08)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kicker{animation:none}.jumpnow{transition:none}}
+#today,#projects,#journey,#toolkit,#contact{scroll-margin-top:70px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Vinh Tran</b><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+<nav><div class="wrap"><b>Vinh Tran</b><a href="#today">Now</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
 <div class="theme" role="group" aria-label="Color theme"><button data-t="system">System</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div></nav>
 
 <header class="hero band">
 <div class="wrap">
+<p class="kicker">Data analytics, business systems, and AI</p>
 <h1>Vinh Tran</h1>
 <p class="lead">I build data platforms, predictive models, and AI tools that people actually use, from a Snowflake migration for a Hawaii fuel company to a compliance platform for a HUD-funded housing project.</p>
 <div class="facts"><span>MS Business Analytics &amp; AI, Tulane, Dec 2026</span><span>4.0 GPA</span><span>Based in San Antonio, TX</span><span>Open to relocation</span><span>English and Vietnamese</span></div>
+<div class="links cta"><a class="primary" href="#today">See what I'm doing now</a><a href="mailto:vtran.job@gmail.com">Email me</a><a href="https://www.linkedin.com/in/vinh-tran1707/">LinkedIn</a><a href="https://github.com/vinhtran1707">GitHub</a></div>
 </div>
 </header>
 
+<section class="band" id="today">
+<div class="wrap">
+<h2>Right now</h2>
+<p class="sub">I graduate in December 2026 and I'm looking for full-time roles in data engineering, analytics, data science, and business systems, open to relocation or remote.</p>
+<div class="nowgrid">
+<article class="nowcard"><span class="badge">Working</span><h3>Business Systems Data Analyst</h3><em class="org">Maui Oil Company, remote, since March 2026</em><ul><li>On the steering committee moving <span class="num">189</span> legacy reports and Access databases from <span class="num">4</span> companies onto Snowflake</li><li>Power BI models for <span class="num">10</span> executives and owners that surfaced a <span class="num">5%</span> margin improvement</li><li>XGBoost fuel price forecasts presented to the CEO and board</li></ul></article>
+<article class="nowcard"><span class="badge">Studying</span><h3>MS Business Analytics &amp; AI</h3><em class="org">Tulane University, graduating December 2026</em><ul><li><span class="num">4.0</span> GPA, Academic Excellence Fellowship (top <span class="num">10%</span>), Dean's List</li><li>Graduate Assistant, building an Airtable system that connects <span class="num">2,000</span> students with consultants and experts</li><li>Grader for Intro to Business Analytics</li></ul></article>
+<article class="nowcard"><span class="badge">Building</span><h3>Client work and side projects</h3><em class="org">Freelance and open source</em><ul><li>Clark Transportation: connecting GA4, Google Tag Manager, Google Ads, and HubSpot</li><li>EduSpace: data architecture for a Vietnamese school management platform</li><li>GenRec-Lite: an LLM recommendation ranker tested against LightGBM</li></ul></article>
+</div>
+<div class="stats">
+<div><div class="big">189<small>legacy reports moved to Snowflake</small></div></div>
+<div><div class="big">5%<small>margin improvement surfaced in Power BI</small></div></div>
+<div><div class="big">$4.38M<small>HUD-funded project run on a platform I built</small></div></div>
+<div><div class="big">4.0<small>GPA at Tulane</small></div></div>
+</div>
+</div>
+</section>
+
+<section class="band projects" id="projects">
+<div class="wrap">
+<h2>Selected projects</h2>
+<p class="sub">Each one is public, with its code, tests, and write-up, so you can check the numbers yourself.</p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
 <section class="band" id="journey">
 <div class="wrap">
-<h2>Everything, place by place</h2>
-<p class="sub">Work, study, projects, teaching, and the rest, in the order it happened. Filter by type or search for a tool, company, or topic.</p>
+<h2>The full story, place by place</h2>
+<p class="sub">Every job, degree, project, and class from 2018 to today, in the order it happened. Filter by type, search for a tool or company, or <a href="#now" class="skip">jump to today</a>.</p>
 <div class="tools">
 <div class="chips" id="chips"></div>
 <input id="q" type="search" placeholder="Search, e.g. Snowflake, NLP, Deloitte" aria-label="Search everything">
@@ -185,13 +231,7 @@ nav a.cur{color:var(--route)}
 </div>
 </section>
 
-<section class="band projects" id="projects">
-<div class="wrap">
-<h2>Projects with the receipts</h2>
-<p class="sub">Each one is public, with its code, tests, and write-up, so you can check the numbers yourself.</p>
-<div class="grid" id="grid"></div>
-</div>
-</section>
+
 
 <section class="band" id="toolkit">
 <div class="wrap">
@@ -206,6 +246,8 @@ nav a.cur{color:var(--route)}
 </div>
 </div>
 </section>
+
+<a href="#now" class="jumpnow" id="jumpNow" aria-label="Jump to today">Jump to today <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m0 0-6-6m6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <footer class="band" id="contact">
 <div class="wrap">
@@ -401,7 +443,10 @@ document.querySelectorAll('.big').forEach(b=>cIO.observe(b));
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card,.it');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--cx',(e.clientX-r.left)+'px');c.style.setProperty('--cy',(e.clientY-r.top)+'px')});
 const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
 const nIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['journey','projects','toolkit','contact'].forEach(id=>nIO.observe(document.getElementById(id)));
+['today','projects','journey','toolkit','contact'].forEach(id=>nIO.observe(document.getElementById(id)));
+const jumpBtn=document.getElementById('jumpNow'),jSec=document.getElementById('journey'),nowCh=document.getElementById('now');
+const jumpCheck=()=>{const r=jSec.getBoundingClientRect(),n=nowCh.getBoundingClientRect(),vh=innerHeight;jumpBtn.classList.toggle('show',r.top<vh*.5&&r.bottom>vh*.6&&n.top>vh*.6)};
+addEventListener('scroll',jumpCheck,{passive:true});addEventListener('resize',jumpCheck);jumpCheck();
 
 const root=document.documentElement,tb=[...document.querySelectorAll('.theme button')];
 const setTheme=t=>{if(t==='system')root.removeAttribute('data-theme');else root.dataset.theme=t;tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('vt-theme',t)}catch(e){}};
